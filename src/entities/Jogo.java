@@ -2,13 +2,31 @@ package entities;
 
 public class Jogo extends Conteudo {
     public String plataforma;
+    private double mediaAvaliacoes = getMediaAvaliacoes();
+
+
+    public double getMediaAvaliacoes(){
+        if(avaliacoes.isEmpty()) return 0;
+        int soma = 0;
+        for(var avaliacao : avaliacoes){
+            soma += avaliacao.nota;
+        }
+
+        return (double) soma / avaliacoes.size();
+    }
+
+    public void recalcularMediaAvaliacoes(){
+        mediaAvaliacoes = getMediaAvaliacoes();
+    }
+
 
     @Override
     public String toString() {
-        return "entities.Jogo{" +
-                "nome='" + nome + '\'' +
-                ", plataforma='" + plataforma + '\'' +
+        return "Jogo{" +
+                "plataforma='" + plataforma + '\'' +
+                ", nome='" + nome + '\'' +
                 ", dataLancamento=" + dataLancamento +
+                ", nota" + getMediaAvaliacoes() +
                 '}';
     }
 }
