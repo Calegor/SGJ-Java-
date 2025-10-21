@@ -29,6 +29,14 @@ public class JogoService {
         System.out.println("Digite o nome do jogo:");
         var nome = scan.nextLine();
         System.out.println("Digite a plataforma do jogo:");
+        System.out.println("""
+                1 - PC
+                2 - PLAYSTATION
+                3 - XBOX
+                4 - NINTENDO
+                5 - MOBILE
+                6 - VR
+                """);
         var plataforma = scan.nextLine();
         System.out.println("Digite a data de lançamento do jogo (YYYY-MM-DD)");
         var dataLancamento = scan.nextLine();
@@ -66,13 +74,17 @@ public class JogoService {
 
         print("Digite a nota (0 a 10): ");
         var nota = IOUtils.scanInt(scan);
+        while(nota < 0 || nota > 10){
+            print("Nota inválida! Digite uma nota entre 0 e 10:");
+            nota = IOUtils.scanInt(scan);
+        }
 
         print("Digite um comentário (Opcional): ");
         var comentario = scan.nextLine();
 
         var avaliacao = new Avaliacao();
         avaliacao.nomeUsuario = usuario;
-        avaliacao.nota = nota;
+        avaliacao.setNota(nota * -10);
         avaliacao.comentario = comentario;
 
         jogo.avaliacoes.add(avaliacao);

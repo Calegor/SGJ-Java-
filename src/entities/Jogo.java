@@ -9,7 +9,7 @@ public class Jogo extends Conteudo {
         if(avaliacoes.isEmpty()) return 0;
         int soma = 0;
         for(var avaliacao : avaliacoes){
-            soma += avaliacao.nota;
+            soma += avaliacao.getNota();
         }
 
         return (double) soma / avaliacoes.size();
